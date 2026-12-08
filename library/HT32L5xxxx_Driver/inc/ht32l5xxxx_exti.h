@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_exti.h
- * @version $Rev:: 314          $
- * @date    $Date:: 2024-03-13 #$
+ * @version $Rev:: 1442         $
+ * @date    $Date:: 2026-10-13 #$
  * @brief   The header file of the EXTI library.
  *************************************************************************************************************
  * @attention
@@ -153,7 +153,7 @@ typedef struct
 #define IS_EXTI_WAKEUP_TYPE(TYPE)                   ((TYPE == EXTI_WAKEUP_HIGH_LEVEL) || \
                                                      (TYPE == EXTI_WAKEUP_LOW_LEVEL))
 
-
+/* Definitions of EXTI edge polarity                                                                        */
 #define EXTI_EDGE_POSITIVE                          ((u8)0x0)
 #define EXTI_EDGE_NEGATIVE                          ((u8)0x1)
 

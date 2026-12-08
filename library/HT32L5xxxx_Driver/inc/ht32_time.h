@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32_time.h
- * @version $Rev:: 1302         $
- * @date    $Date:: 2026-05-28 #$
+ * @version $Rev:: 1505         $
+ * @date    $Date:: 2026-12-07 #$
  * @brief   The header file of time function.
  *************************************************************************************************************
  * @attention
@@ -75,6 +75,9 @@
 #endif
 #if (HTCFG_TIME_IPSEL == 11)
 #define HTCFG_TIME_IPN    MCTM0
+#endif
+#if (HTCFG_TIME_IPSEL == 12)
+#define HTCFG_TIME_IPN    MCTM1
 #endif
 #endif
 

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_ckcu.c
- * @version $Rev:: 1396         $
- * @date    $Date:: 2026-10-01 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   This file provides all the Clock Control Unit firmware functions.
  *************************************************************************************************************
  * @attention
@@ -612,31 +612,31 @@ u32 CKCU_GetPLLFrequency(void)
 /*********************************************************************************************************//**
  * @brief Configure the APB peripheral prescaler.
  * @param Perip: specify the APB peripheral.
- *        This parameter can be:
- *        @arg CKCU_PCLK_I2C0, CKCU_PCLK_I2C1, CKCU_PCLK_I2C2,
- *             CKCU_PCLK_SPI0, CKCU_PCLK_SPI1,
- *             CKCU_PCLK_CAN0,
- *             CKCU_PCLK_BFTM0, CKCU_PCLK_BFTM1,
- *             CKCU_PCLK_MCTM0,
- *             CKCU_PCLK_GPTM0, CKCU_PCLK_GPTM1,
- *             CKCU_PCLK_USART0, CKCU_PCLK_USART1,
- *             CKCU_PCLK_UART0, CKCU_PCLK_UART1, CKCU_PCLK_UART2, CKCU_PCLK_UART3
- *             CKCU_PCLK_AFIO, CKCU_PCLK_EXTI, CKCU_PCLK_ADC, CKCU_PCLK_CMP, CKCU_PCLK_OPA
- *             CKCU_PCLK_WDTR, CKCU_PCLK_BKPR,
- *             CKCU_PCLK_SCI0, CKCU_PCLK_SCI1,
- *             CKCU_PCLK_I2S,
- *             CKCU_PCLK_SCTM0, CKCU_PCLK_SCTM1, CKCU_PCLK_SCTM2, CKCU_PCLK_SCTM3
- *             CKCU_PCLK_PWM0, CKCU_PCLK_PWM1
- *             CKCU_PCLK_AFE, CKCU_PCLK_DAC0, CKCU_PCLK_DAC1, CKCU_PCLK_MIDI
- *             CKCU_PCLK_LEDC, CKCU_PCLK_TKEY
+ *   This parameter can be:
+ *     @arg CKCU_PCLK_I2C0, CKCU_PCLK_I2C1, CKCU_PCLK_I2C2,
+ *          CKCU_PCLK_SPI0, CKCU_PCLK_SPI1,
+ *          CKCU_PCLK_CAN0,
+ *          CKCU_PCLK_BFTM0, CKCU_PCLK_BFTM1,
+ *          CKCU_PCLK_MCTM0,
+ *          CKCU_PCLK_GPTM0, CKCU_PCLK_GPTM1,
+ *          CKCU_PCLK_USART0, CKCU_PCLK_USART1,
+ *          CKCU_PCLK_UART0, CKCU_PCLK_UART1, CKCU_PCLK_UART2, CKCU_PCLK_UART3
+ *          CKCU_PCLK_AFIO, CKCU_PCLK_EXTI, CKCU_PCLK_ADC, CKCU_PCLK_CMP, CKCU_PCLK_OPA
+ *          CKCU_PCLK_WDTR, CKCU_PCLK_BKPR,
+ *          CKCU_PCLK_SCI0, CKCU_PCLK_SCI1,
+ *          CKCU_PCLK_I2S,
+ *          CKCU_PCLK_SCTM0, CKCU_PCLK_SCTM1, CKCU_PCLK_SCTM2, CKCU_PCLK_SCTM3
+ *          CKCU_PCLK_PWM0, CKCU_PCLK_PWM1
+ *          CKCU_PCLK_AFE, CKCU_PCLK_DAC0, CKCU_PCLK_DAC1, CKCU_PCLK_MIDI
+ *          CKCU_PCLK_LEDC, CKCU_PCLK_TKEY
  * @param PCLKPrescaler: specify the value of prescaler.
- *        This parameter can be:
- *        @arg CKCU_APBCLKPRE_DIV1:  specific peripheral clock = PCLK / 1  (inapplicable to BKPRCLK)
- *        @arg CKCU_APBCLKPRE_DIV2:  specific peripheral clock = PCLK / 2  (inapplicable to BKPRCLK)
- *        @arg CKCU_APBCLKPRE_DIV4:  specific peripheral clock = PCLK / 4
- *        @arg CKCU_APBCLKPRE_DIV8:  specific peripheral clock = PCLK / 8
- *        @arg CKCU_APBCLKPRE_DIV16: specific peripheral clock = PCLK / 16 (BKPRCLK only)
- *        @arg CKCU_APBCLKPRE_DIV32: specific peripheral clock = PCLK / 32 (BKPRCLK only)
+ *   This parameter can be:
+ *     @arg CKCU_APBCLKPRE_DIV1:  specific peripheral clock = PCLK / 1  (inapplicable to BKPRCLK)
+ *     @arg CKCU_APBCLKPRE_DIV2:  specific peripheral clock = PCLK / 2  (inapplicable to BKPRCLK)
+ *     @arg CKCU_APBCLKPRE_DIV4:  specific peripheral clock = PCLK / 4
+ *     @arg CKCU_APBCLKPRE_DIV8:  specific peripheral clock = PCLK / 8
+ *     @arg CKCU_APBCLKPRE_DIV16: specific peripheral clock = PCLK / 16 (BKPRCLK only)
+ *     @arg CKCU_APBCLKPRE_DIV32: specific peripheral clock = PCLK / 32 (BKPRCLK only)
  * @retval None
  ************************************************************************************************************/
 void CKCU_SetPeripPrescaler(CKCU_PeripPrescaler_TypeDef Perip, CKCU_APBCLKPRE_TypeDef PCLKPrescaler)
@@ -654,22 +654,22 @@ void CKCU_SetPeripPrescaler(CKCU_PeripPrescaler_TypeDef Perip, CKCU_APBCLKPRE_Ty
 /*********************************************************************************************************//**
  * @brief Return the operating frequency of the specific APB peripheral.
  * @param Perip: specify the APB peripheral.
- *        This parameter can be:
- *        @arg CKCU_PCLK_I2C0, CKCU_PCLK_I2C1, CKCU_PCLK_I2C2,
- *             CKCU_PCLK_SPI0, CKCU_PCLK_SPI1,
- *             CKCU_PCLK_CAN0,
- *             CKCU_PCLK_BFTM0, CKCU_PCLK_BFTM1,
- *             CKCU_PCLK_MCTM0,
- *             CKCU_PCLK_GPTM0, CKCU_PCLK_GPTM1,
- *             CKCU_PCLK_USART0, CKCU_PCLK_USART1,
- *             CKCU_PCLK_UART0, CKCU_PCLK_UART1, CKCU_PCLK_UART2, CKCU_PCLK_UART3
- *             CKCU_PCLK_AFIO, CKCU_PCLK_EXTI, CKCU_PCLK_ADC0, CKCU_PCLK_ADC1, CKCU_PCLK_CMP, CKCU_PCLK_OPA
- *             CKCU_PCLK_WDTR, CKCU_PCLK_BKPR,
- *             CKCU_PCLK_SCI0, CKCU_PCLK_SCI1,
- *             CKCU_PCLK_I2S,
- *             CKCU_PCLK_PWM0, CKCU_PCLK_PWM1
- *             CKCU_PCLK_AFE, CKCU_PCLK_DAC0, CKCU_PCLK_DAC1, CKCU_PCLK_MIDI
- *             CKCU_PCLK_LEDC, CKCU_PCLK_TKEY
+ *   This parameter can be:
+ *     @arg CKCU_PCLK_I2C0, CKCU_PCLK_I2C1, CKCU_PCLK_I2C2,
+ *          CKCU_PCLK_SPI0, CKCU_PCLK_SPI1,
+ *          CKCU_PCLK_CAN0,
+ *          CKCU_PCLK_BFTM0, CKCU_PCLK_BFTM1,
+ *          CKCU_PCLK_MCTM0,
+ *          CKCU_PCLK_GPTM0, CKCU_PCLK_GPTM1,
+ *          CKCU_PCLK_USART0, CKCU_PCLK_USART1,
+ *          CKCU_PCLK_UART0, CKCU_PCLK_UART1, CKCU_PCLK_UART2, CKCU_PCLK_UART3
+ *          CKCU_PCLK_AFIO, CKCU_PCLK_EXTI, CKCU_PCLK_ADC0, CKCU_PCLK_ADC1, CKCU_PCLK_CMP, CKCU_PCLK_OPA
+ *          CKCU_PCLK_WDTR, CKCU_PCLK_BKPR,
+ *          CKCU_PCLK_SCI0, CKCU_PCLK_SCI1,
+ *          CKCU_PCLK_I2S,
+ *          CKCU_PCLK_PWM0, CKCU_PCLK_PWM1
+ *          CKCU_PCLK_AFE, CKCU_PCLK_DAC0, CKCU_PCLK_DAC1, CKCU_PCLK_MIDI
+ *          CKCU_PCLK_LEDC, CKCU_PCLK_TKEY
  * @retval Frequency in Hz
  ************************************************************************************************************/
 u32 CKCU_GetPeripFrequency(CKCU_PeripPrescaler_TypeDef Perip)
@@ -952,10 +952,10 @@ void CKCU_PeripClockConfig(CKCU_PeripClockConfig_TypeDef Clock, ControlStatus Cm
 /*********************************************************************************************************//**
  * @brief Configure the reference clock of HSI auto-trim function.
  * @param CLKSRC: specify the clock source.
- *        This parameter can be:
- *        @arg CKCU_ATC_LSE: LSE is selected as reference clock
- *        @arg CKCU_ATC_USB: USB is selected as reference clock
- *        @arg CKCU_ATC_CKIN: External pin (CKIN) is selected as reference clock
+ *   This parameter can be:
+ *     @arg CKCU_ATC_LSE: LSE is selected as reference clock
+ *     @arg CKCU_ATC_USB: USB is selected as reference clock
+ *     @arg CKCU_ATC_CKIN: External pin (CKIN) is selected as reference clock
  * @retval None
  ************************************************************************************************************/
 void CKCU_HSIAutoTrimClkConfig(CKCU_ATC_TypeDef CLKSRC)
@@ -1126,11 +1126,11 @@ void CKCU_SetHSIReadyCounter(u8 Value)
 /*********************************************************************************************************//**
  * @brief Set HSE Gain Mode.
  * @param GanMode: Specify the gain mode of HSE.
- *        This parameter can be:
- *        @arg CKCU_HSE_LOW_GAIN_MODE         : HSE low gain mode
- *        @arg CKCU_HSE_MEDIUM_LOW_GAIN_MODE  : HSE medium low gain mode
- *        @arg CKCU_HSE_MEDIUM_HIGH_GAIN_MODE : HSE medium high gain mode
- *        @arg CKCU_HSE_HIGH_GAIN_MODE        : HSE high gain mode
+ *   This parameter can be:
+ *     @arg CKCU_HSE_LOW_GAIN_MODE         : HSE low gain mode
+ *     @arg CKCU_HSE_MEDIUM_LOW_GAIN_MODE  : HSE medium low gain mode
+ *     @arg CKCU_HSE_MEDIUM_HIGH_GAIN_MODE : HSE medium high gain mode
+ *     @arg CKCU_HSE_HIGH_GAIN_MODE        : HSE high gain mode
  * @retval None
  ************************************************************************************************************/
 void CKCU_SetHSEGainMode(u32 GanMode)
@@ -1168,6 +1168,25 @@ void CKCU_LSEStopCmd(ControlStatus Cmd)
   CKCU_BF_WRITE(HT_CKCU->GCCR, CKCU_MASK_LSESTOP, CKCU_POS_LSESTOP, Cmd);
 }
 #endif
+
+/*********************************************************************************************************//**
+ * @brief Get the current HSI clock fine trimming value.
+ * @retval The current 8-bit HSIFINE value.
+ ************************************************************************************************************/
+u16 CKCU_GetHSIAutoTrimValue(void)
+{
+  return (HT_CKCU->HSICR & 0x00FF0000) >> 16;
+}
+
+/*********************************************************************************************************//**
+ * @brief  Configure the HSI clock fine trimming value and select manual trimming mode.
+ * @param  TrimValue: The HSI fine trimming value.
+ * @retval None
+ ************************************************************************************************************/
+void CKCU_HSIAutoTrimValueConfig(u16 TrimValue)
+{
+  HT_CKCU->HSICR = ((TrimValue << 16) | (1ul << 4));
+}
 
 /**
   * @}

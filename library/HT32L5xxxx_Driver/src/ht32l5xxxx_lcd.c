@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_lcd.c
- * @version $Rev:: 1425         $
- * @date    $Date:: 2026-10-07 #$
+ * @version $Rev:: 1502         $
+ * @date    $Date:: 2026-12-07 #$
  * @brief   This file provides all the LCD firmware functions.
  *************************************************************************************************************
  * @attention
@@ -28,7 +28,7 @@
 /* Includes ------------------------------------------------------------------------------------------------*/
 #include "ht32l5xxxx_lcd.h"
 
-/** @addtogroup HT32F5xxxx_Peripheral_Driver HT32F5xxxx Peripheral Driver
+/** @addtogroup HT32L5xxxx_Peripheral_Driver HT32L5xxxx Peripheral Driver
   * @{
   */
 

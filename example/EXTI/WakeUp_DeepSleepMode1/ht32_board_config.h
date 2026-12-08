@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
- * @file    EXTI/EXTI_Key_LED/ht32_board_config.h
- * @version $Rev:: 277          $
- * @date    $Date:: 2024-02-29 #$
+ * @file    EXTI/WakeUp_DeepSleepMode1/ht32_board_config.h
+ * @version $Rev:: 1443         $
+ * @date    $Date:: 2026-10-14 #$
  * @brief   The header file of board configuration.
  *************************************************************************************************************
  * @attention

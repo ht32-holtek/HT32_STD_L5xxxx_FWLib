@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l_config.h
- * @version $Rev:: 1032         $
- * @date    $Date:: 2025-09-02 #$
+ * @version $Rev:: 1473         $
+ * @date    $Date:: 2026-12-01 #$
  * @brief   Configuration file of HT32.
  *************************************************************************************************************
  * @attention
@@ -83,6 +83,34 @@
 #endif
 #ifdef USE_MEM_HT32L64141
   #define USE_MEM_HT32L52241
+#endif
+
+#ifdef USE_HT50L3400W
+  #define USE_HT32L52343_53
+#endif
+#ifdef USE_MEM_HT50L3400W
+  #define USE_MEM_HT32L52353
+#endif
+
+#ifdef USE_HT32L64153
+  #define USE_HT32L52343_53
+#endif
+#ifdef USE_MEM_HT32L64153
+  #define USE_MEM_HT32L52353
+#endif
+
+#ifdef USE_HT50L3310Y
+  #define USE_HT32L57231_41
+#endif
+#ifdef USE_MEM_HT50L3310Y
+  #define USE_MEM_HT32L57241
+#endif
+
+#ifdef USE_HT32L63146
+  #define USE_HT32L57231_41
+#endif
+#ifdef USE_MEM_HT32L63146
+  #define USE_MEM_HT32L57241
 #endif
 
 #ifdef __cplusplus

@@ -2,8 +2,8 @@
  * @file    library/Device/Holtek/HT32L5xxxx/Source/system_ht32l5xxxx_01.c
  * @brief   CMSIS Cortex-M0+ Device Peripheral Access Layer Source File
  *          for the Holtek HT32L5xxxx Device Series
- * @version $Rev:: 1419         $
- * @date    $Date:: 2026-10-06 #$
+ * @version $Rev:: 1468         $
+ * @date    $Date:: 2026-12-01 #$
  *
  * @note
  * Copyright (C) Holtek Semiconductor Inc. All rights reserved.
@@ -34,6 +34,10 @@
 //   HT32L64041
 //   HT32L64141
 //   HT32L57231, HT32L57241
+//   HT50L3400W
+//   HT32L64153
+//   HT50L3310Y
+//   HT32L63146
 
 //#define USE_HT32L52231_41
 //#define USE_HT32L62141
@@ -45,6 +49,10 @@
 //#define USE_HT32L64041
 //#define USE_HT32L64141
 //#define USE_HT32L57231_41
+//#define USE_HT50L3400W
+//#define USE_HT32L64153
+//#define USE_HT50L3310Y
+//#define USE_HT32L63146
 
 /** @addtogroup CMSIS
   * @{

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_sci.c
- * @version $Rev:: 1365         $
- * @date    $Date:: 2026-09-21 #$
+ * @version $Rev:: 1503         $
+ * @date    $Date:: 2026-12-07 #$
  * @brief   This file provides all the SCI firmware functions.
  *************************************************************************************************************
  * @attention
@@ -28,7 +28,7 @@
 /* Includes ------------------------------------------------------------------------------------------------*/
 #include "ht32l5xxxx_sci.h"
 
-/** @addtogroup ht32L5xxxx_Peripheral_Driver HT32L5xxxx Peripheral Driver
+/** @addtogroup HT32L5xxxx_Peripheral_Driver HT32L5xxxx Peripheral Driver
   * @{
   */
 
@@ -452,6 +452,22 @@ void SCI_PDMACmd(HT_SCI_TypeDef* SCIx, u32 SCI_PDMAREQ, ControlStatus NewState)
   }
 }
 #endif
+
+/*********************************************************************************************************//**
+ * @brief Return the Interrupt flags of SCI.
+ * @retval This function will return one of the following:
+ *   - 0x0000                                   : There is no flag is set.
+ *   - 0x0001 (SCI_INT_PAR)                     : SCI parity error interrupt
+ *   - 0x0002 (SCI_INT_RXC)                     : SCI received character interrupt
+ *   - 0x0004 (SCI_INT_TXC)                     : SCI transmitted character interrupt
+ *   - 0x0008 (SCI_INT_WT)                      : SCI waiting timer interrupt
+ *   - 0x0040 (SCI_INT_CARD)                    : SCI card insert/remove interrupt
+ *   - 0x0080 (SCI_INT_TXBE)                    : SCI transmit buffer empty interrupt
+ ************************************************************************************************************/
+u32 SCI_ReadClearIntStatus(HT_SCI_TypeDef* SCIx)
+{
+  return SCIx->IPR;
+}
 /**
   * @}
   */

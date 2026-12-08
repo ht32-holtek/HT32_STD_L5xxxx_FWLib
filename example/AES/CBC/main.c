@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    AES/CBC/main.c
- * @version $Rev:: 873          $
- * @date    $Date:: 2025-08-12 #$
+ * @version $Rev:: 1492         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -84,6 +84,7 @@ int main(void)
   BFTM_EnaCmd(HT_BFTM0, ENABLE);
 
   AES_CBC_Init(HT_AES, &AES_InitStruct);  /* AES CBC Init                                                   */
+  AES_EndianConfig(HT_AES, AES_LITTLE_ENDIAN);      /* Configure the AES data little endian                 */
 
   /* Set key table, AES supports key size of 128, 192 and 256 bits.                                         */
   AES_SetKeyTable(HT_AES, (u32*)gu8KeyTable, KEY_SIZE);

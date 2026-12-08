@@ -6,28 +6,36 @@
 ;/*                                                                                                         */
 ;/*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32l5xxxx_iar_02.s
-;  Version          : $Rev:: 1257         $
-;  Date             : $Date:: 2026-04-24 #$
+;  Version          : $Rev:: 1469         $
+;  Date             : $Date:: 2026-12-01 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
 ;  Supported Device
 ;  ========================================
 ;   HT32L57231, HT32L57241
+;   HT50L3310Y
+;   HT32L63146
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
 
 ;// <o>  HT32 Device
 ;//      <0=> By Project Asm Define
 ;//      <44=> HT32L57231/41
+;//      <44=> HT50L3310Y
+;//      <44=> HT32L63146
 
 USE_HT32_CHIP_SET   EQU     0
 
 _HT32FWID           EQU     0xFFFFFFFF
 ;_HT32FWID           EQU     0x00157231
 ;_HT32FWID           EQU     0x00157241
+;_HT32FWID           EQU     0x0013310F
+;_HT32FWID           EQU     0x00163146
 
 HT32L57231_41       EQU     44
+HT50L3310Y          EQU     44
+HT32L63146          EQU     44
 
   IF USE_HT32_CHIP_SET=0
   ELSE

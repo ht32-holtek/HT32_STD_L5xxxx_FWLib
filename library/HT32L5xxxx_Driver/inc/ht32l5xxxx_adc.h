@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_adc.h
- * @version $Rev:: 1325         $
- * @date    $Date:: 2026-09-09 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The header file of the ADC library.
  *************************************************************************************************************
  * @attention
@@ -383,6 +383,12 @@ typedef struct
 
 #define IS_ADC_THRESHOLD(THRESHOLD)             ((THRESHOLD) < 4096)
 
+#define ADC_AWD_UPPER                           (u8)0x00
+#define ADC_AWD_LOWER                           (u8)0x01
+
+#define IS_ADC_AWD_THRESHOLD(SEL)               ((SEL == ADC_AWD_UPPER)             || \
+                                                 (SEL == ADC_AWD_LOWER))
+
 #if (LIBCFG_PDMA)
 #define ADC_PDMA_REGULAR_SINGLE                 (0x00000001)
 #define ADC_PDMA_REGULAR_SUBGROUP               (0x00000002)
@@ -459,6 +465,7 @@ FlagStatus ADC_GetFlagStatus(HT_ADC_TypeDef* HT_ADCn, u32 ADC_FLAG_x);
 void ADC_AWDConfig(HT_ADC_TypeDef* HT_ADCn, u32 ADC_AWD_x);
 void ADC_AWDSingleChannelConfig(HT_ADC_TypeDef* HT_ADCn, u8 ADC_CH_n);
 void ADC_AWDThresholdsConfig(HT_ADC_TypeDef* HT_ADCn, u16 UPPER, u16 LOWER);
+u8 ADC_GetAWDThresholdsStatus(HT_ADC_TypeDef* HT_ADCn, u8 Sel);
 
 #if (LIBCFG_PDMA)
 void ADC_PDMAConfig(HT_ADC_TypeDef* HT_ADCn, u32 ADC_PDMA_x, ControlStatus NewState);

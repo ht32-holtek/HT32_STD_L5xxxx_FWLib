@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    Release_Notes.txt
- * @version V1.8.1
- * @date    2026-10-07
+ * @version V1.9.1
+ * @date    2026-12-08
  * @brief   The Release notes of HT32L Firmware Library.
  *************************************************************************************************************
  * @attention
@@ -37,6 +37,86 @@
 //   HT32L64041
 //   HT32L64141
 //   HT32L57231, HT32L57241
+//   HT32L63146
+//   HT32L64153
+//   HT50L3310Y
+//   HT50L3400W
+
+/*----------------------------------------------------------------------------------------------------------*/
+/* HT32_STD_L5xxxx_FWLib_V1.9.1_1513                                                                        */
+/*----------------------------------------------------------------------------------------------------------*/
+  Release Date: 2026-12-08
+  Main Changes
+  + Add new device support.
+    - HT32L63146
+    - HT32L64153
+    - HT50L3310Y
+    - HT50L3400W
+  + Add new example.
+    - "example/SPI/Flash_Auto"
+  + Add USB retarget descriptor file, "ht32_retarget_desc.c".
+  + Add HT32_VSCode Project support of example codes.
+  + Add the following ADC, AES, CKCU, SCI, and USART APIs.
+    - "AES_EndianConfig()" API to config big/little endian.
+    - "ADC_GetAWDThresholdsStatus()" API to retrieve the channel that triggered the upper/lower threshold.
+    - "CKCU_GetHSIAutoTrimValue()" API to get HSI auto trim value.
+    - "CKCU_HSIAutoTrimValueConfig()" API to config HSI auto trim value.
+    - "SCI_ReadClearIntStatus()" API to return the Interrupt flags of SCI.
+    - "USART_WriteSoftwareRTSOutput()" API to config the USART RTS state by software.
+    - "USART_ReadRTSOutput()" API to get the USART RTS state.
+  + Update EXTI driver.
+    - Update "EXTI_SWIntCmd()" API to prevent clearing other EXTI channel settings.
+  + Update I2C driver.
+    - Update I2C initialization to apply the "StretchMode" setting consistently when "LIBCFG_I2C_NOSTRETCH" is enabled.
+    - Add a maximum value check of 65535 for non-8-bit SHPGR/SLPGR configurations.
+    - Correct the "I2C_REGISTER_TAR" address from 0x20 to 0x1C.
+    - Remove "I2C_REGISTER_BFCLR" and add "I2C_REGISTER_ADDMR" (0x20) and "I2C_REGISTER_ADDSR" (0x24).
+  + Update SPI driver.
+    - Update "SPI_GUARDTConfig()" and "SPI_SELHTConfig()" APIs to preserve the upper 16 bits of CR0.
+  + Update RTC driver.
+    - Update "RTC_GetPrescaler()" API to fix incorrect prescaler values caused by unmasked register bits.
+  + Update USBD driver.
+    - Correct "TCR_MASK" from 0x1FF to 0x3FF to include all 10 transfer count bits.
+  + Update ADC examples to ensure the ADC clock frequency meets the minimum operating requirement.
+    - Change the ADC clock prescaler from DIV64 to DIV8.
+  + Update "I2C/EEPROM" example to increase the heap size from 0 to 512 bytes.
+    - For GNU Compiler, the rand() function requires heap memory.
+  + Update the following examples to use the newly added APIs.
+    - "ADC/AnalogWatchdog"
+    - "AES/CBC"
+    - "AES/CTR"
+    - "AES/ECB"
+    - "CKCU/HSI_AutoTrim_By_USB"
+  + Update GNU_ARM and HT32-IDE linker scripts to ensure accurate Flash and RAM usage calculation.
+    - Create individual "linker_xxxxx.ld" files for each MCU instead of using a shared linker script.
+    - Configure FLASH and RAM memory sizes according to each MCU's specifications.
+  + Update HT32 Stack Usage Analysis feature.
+    - Update "ht32_cm0plus_misc.c/.h" to improve stack boundary handling and support "USE_IAP_SCVD".
+    - Add the weak attribute to "StackUsageAnalysisInit()" for Arm Compiler V6 and GNU Compiler.
+    - Update "utilities/keil_scvd/StackUsageAnalysis.scvd" to improve display and naming consistency.
+    - Add "utilities/keil_scvd/StackUsageAnalysis_iap.scvd" to support IAP stack usage analysis.
+    - Update project files to support the corresponding HT32 Stack Usage Analysis component viewer.
+
+  Others
+  + Update comment, format, typing error, and coding style.
+  + Update "ht32l5xxxx_01.h".
+    - Add status validation macros for EventStatus, FlagStatus, ErrStatus, and bool.
+  + Update and sync "ht32l5xxxx_conf.h".
+  + Update "afterbuild.bat" functions of the GNU_ARM project.
+  + Update Create Project script to support HT32_VSCode.
+  + Update content of "project_template/IP/Example/readme.txt", add HT32_VSCode related information.
+  + Update "DIV_uDiv32()" API to add a divide-by-zero check when both the dividend and divisor are zero.
+  + Update "Tips/Checksum_CRC16" example to rename "/_Tools" to "/Tools" and update related script and paths.
+  + Add FlagStatus validation to the "GPIO_WriteOutBits()" API.
+  + Add ControlStatus validation to the "RTC_Cmd()" API.
+  + Update "IS_I2C_CLEAR_FLAG" macro to support "I2C_FLAG_OVR".
+  + Update "IS_TM_PDMA" macro to allow bit 25 in parameter validation.
+  + Update "IS_TM_EVENT" macro to allow bits 9 and 11 in parameter validation.
+  + Update "IS_TM_FLAG_CLR" macro to allow bits 9, 11, and 12 in parameter validation.
+  + Update "IS_PDMA_WIDTH" macro to fix transfer width parameter validation.
+  + Update "IS_SPI" macro to include the "IS_QSPI" check.
+  + Update "IS_USART_PARITY" macro to support MARK and SPACE parity modes.
+  + Update "IS_USART_IRDA_PRESCALER" macro to validate the IrDA prescaler range (0x01 to 0xFF).
 
 /*----------------------------------------------------------------------------------------------------------*/
 /* HT32_STD_L5xxxx_FWLib_V1.8.1_1427                                                                        */

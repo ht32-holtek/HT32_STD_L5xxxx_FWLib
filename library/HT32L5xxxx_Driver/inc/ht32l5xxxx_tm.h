@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_tm.h
- * @version $Rev:: 431          $
- * @date    $Date:: 2024-06-21 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The header file of the TM library.
  *************************************************************************************************************
  * @attention
@@ -103,7 +103,6 @@ typedef enum
   TM_CHPSC_4   = 0x00080000,     /*!< TM channel capture is done once every 4 event                         */
   TM_CHPSC_8   = 0x000C0000      /*!< TM channel capture is done once every 8 event                         */
 } TM_CHPSC_Enum;
-
 /**
  * @brief Enumeration of TM fDTS clock divider.
  */
@@ -247,7 +246,6 @@ typedef struct
 #define TM_INT_UEV2         0x0200  /*!< Update interrupt 2                                                 */
 #define TM_INT_TEV          0x0400  /*!< Trigger interrupt                                                  */
 #define TM_INT_BRKEV        0x0800  /*!< Break interrupt                                                    */
-
 /**
   * @}
   */
@@ -378,11 +376,11 @@ typedef struct
  * @brief Used to check parameter of the output compare mode.
  */
 #define IS_TM_OM_CMP(x) (((x) == TM_OM_MATCH_NOCHANGE) || \
-                           ((x) == TM_OM_MATCH_INACTIVE) || \
-                           ((x) == TM_OM_MATCH_ACTIVE) || \
-                           ((x) == TM_OM_MATCH_TOGGLE) || \
-                           ((x) == TM_OM_PWM1) || \
-                           ((x) == TM_OM_PWM2))
+                         ((x) == TM_OM_MATCH_INACTIVE) || \
+                         ((x) == TM_OM_MATCH_ACTIVE)   || \
+                         ((x) == TM_OM_MATCH_TOGGLE)   || \
+                         ((x) == TM_OM_PWM1)           || \
+                         ((x) == TM_OM_PWM2))
 /**
  * @brief Used to check parameter of the output mode.
  */
@@ -453,24 +451,24 @@ typedef struct
 /**
  * @brief Used to check parameter of the channel input selection.
  */
-#define IS_TM_CHCCS(x)  ((x == TM_CHCCS_DIRECT) || \
-                           (x == TM_CHCCS_INDIRECT) || \
-                           (x == TM_CHCCS_TRCED))
+#define IS_TM_CHCCS(x)  ((x == TM_CHCCS_DIRECT)   || \
+                         (x == TM_CHCCS_INDIRECT) || \
+                         (x == TM_CHCCS_TRCED))
 /**
  * @brief Used to check parameter of the channel capture prescaler.
  */
 #define IS_TM_CHPSC(x)  ((x == TM_CHPSC_OFF) || \
-                           (x == TM_CHPSC_2) || \
-                           (x == TM_CHPSC_4) || \
-                           (x == TM_CHPSC_8))
+                         (x == TM_CHPSC_2)   || \
+                         (x == TM_CHPSC_4)   || \
+                         (x == TM_CHPSC_8))
 #if 0
 /**
  * @brief Used to check parameter of the ETI prescaler.
  */
 #define IS_TM_ETIPSC(x) ((x == TM_ETIPSC_OFF) || \
-                           (x == TM_ETIPSC_2) || \
-                           (x == TM_ETIPSC_4) || \
-                           (x == TM_ETIPSC_8))
+                         (x == TM_ETIPSC_2)   || \
+                         (x == TM_ETIPSC_4)   || \
+                         (x == TM_ETIPSC_8))
 #endif
 /**
  * @brief Used to check parameter of the TM interrupt.
@@ -479,7 +477,7 @@ typedef struct
 /**
  * @brief Used to check parameter of the TM PDMA request.
  */
-#define IS_TM_PDMA(x) (((x & 0xFAF0FFFF) == 0x0) && (x != 0))
+#define IS_TM_PDMA(x) (((x & 0xF8F0FFFF) == 0x0) && (x != 0))
 /**
  * @brief Used to check parameter of the TM interrupt for \ref TM_GetIntStatus function.
  */
@@ -516,7 +514,6 @@ typedef struct
  * @brief Used to check parameter of the ITI.
  */
 #define IS_TM_ITI(x)  ((x == TM_TRSEL_ITI0) || (x == TM_TRSEL_ITI1) || (x == TM_TRSEL_ITI2))
-
 /**
  * @brief Used to check parameter of the TM_TRSEL for \ref TM_ChExternalClockConfig function.
  */
@@ -542,7 +539,7 @@ typedef struct
 /**
  * @brief Used to check parameter of the event.
  */
-#define IS_TM_EVENT(x)  (((x & 0xFFFFFAF0) == 0x0000) && (x != 0x0000))
+#define IS_TM_EVENT(x)  (((x & 0xFFFFF0F0) == 0x0000) && (x != 0x0000))
 /**
  * @brief Used to check parameter of the TM master mode selection.
  */
@@ -603,7 +600,7 @@ typedef struct
 /**
  * @brief Used to check parameter of the TM flag for \ref TM_ClearFlag function.
  */
-#define IS_TM_FLAG_CLR(x) (((x & 0xFFFFFA00) == 0) && (x != 0))
+#define IS_TM_FLAG_CLR(x) (((x & 0xFFFFE000) == 0) && (x != 0))
 /**
  * @brief Used to check value of TM digital filter.
  */

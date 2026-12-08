@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    I2C/EEPROM/main.c
- * @version $Rev:: 294          $
- * @date    $Date:: 2024-03-01 #$
+ * @version $Rev:: 1448         $
+ * @date    $Date:: 2026-10-22 #$
  * @brief   Main program.
  *************************************************************************************************************
  * @attention
@@ -87,7 +87,7 @@ void EEPROM_WriteReadTest(void)
     pBuf = (u32 *)gWriteBuf;
     for (i = 0; i < (I2C_EEPROM_PAGE_SIZE / 4); i++)
     {
-      *pBuf++ = rand();
+      *pBuf++ = rand(); // GNU Compiler: rand() requires heap memory.
     }
 
     /* Clean read buffer as 0xC3C3C3C3                                                                      */

@@ -6,8 +6,8 @@
 ;/*                                                                                                         */
 ;/*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32l5xxxx_iar_01.s
-;  Version          : $Rev:: 1030         $
-;  Date             : $Date:: 2025-09-02 #$
+;  Version          : $Rev:: 1468         $
+;  Date             : $Date:: 2026-12-01 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
@@ -22,6 +22,8 @@
 ;   HT32L52343, HT32L52353
 ;   HT32L64041
 ;   HT32L64141
+;   HT50L3400W
+;   HT32L64153
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
 
@@ -36,6 +38,8 @@
 ;//      <42=> HT32L52343/53
 ;//      <37=> HT32L64041
 ;//      <37=> HT32L64141
+;//      <42=> HT50L3400W
+;//      <42=> HT32L64153
 
 USE_HT32_CHIP_SET   EQU     0
 
@@ -49,6 +53,8 @@ _HT32FWID           EQU     0xFFFFFFFF
 ;_HT32FWID           EQU     0x00152353
 ;_HT32FWID           EQU     0x00164041
 ;_HT32FWID           EQU     0x00164141
+;_HT32FWID           EQU     0x0013400F
+;_HT32FWID           EQU     0x00164153
 
 HT32L52231_41       EQU     37
 HT32L62141          EQU     37
@@ -59,6 +65,8 @@ HT50L3200X          EQU     37
 HT32L52343_53       EQU     42
 HT32L64041          EQU     37
 HT32L64141          EQU     37
+HT50L3400W          EQU     42
+HT32L64153          EQU     42
 
   IF USE_HT32_CHIP_SET=0
   ELSE

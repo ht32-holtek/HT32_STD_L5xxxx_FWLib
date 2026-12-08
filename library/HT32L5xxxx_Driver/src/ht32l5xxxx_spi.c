@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_spi.c
- * @version $Rev:: 356          $
- * @date    $Date:: 2024-03-28 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   This file provides all the SPI firmware functions.
  *************************************************************************************************************
  * @attention
@@ -79,7 +79,7 @@
 #define CR1_DFL_MASK        (u32)0x0000000F
 
 /* SPI FIFO Mask                                                                                            */
-#define FCR_FIFO_MASK        (u32)0x0000000F
+#define FCR_FIFO_MASK       (u32)0x0000000F
 
 /**
   * @}
@@ -675,7 +675,7 @@ void SPI_GUARDTConfig(HT_SPI_TypeDef* SPIx, u32 Guard_Time)
   Assert_Param(IS_SPI(SPIx));
   Assert_Param(IS_SPI_GUADTIME(Guard_Time));
 
-  SPIx->CR0 = (SPIx->CR0 & 0xF0FF) | (Guard_Time << 8);
+  SPIx->CR0 = (SPIx->CR0 & 0xFFFFF0FF) | (Guard_Time << 8);
 }
 
 /*********************************************************************************************************//**
@@ -691,7 +691,7 @@ void SPI_SELHTConfig(HT_SPI_TypeDef* SPIx, u32 CS_Hold_Time)
   Assert_Param(IS_SPI(SPIx));
   Assert_Param(IS_SPI_SELHOLDTIME(CS_Hold_Time));
 
-  SPIx->CR0 = (SPIx->CR0 & 0x0FFF) | (CS_Hold_Time << 12);
+  SPIx->CR0 = (SPIx->CR0 & 0xFFFF0FFF) | (CS_Hold_Time << 12);
 }
 /**
   * @}

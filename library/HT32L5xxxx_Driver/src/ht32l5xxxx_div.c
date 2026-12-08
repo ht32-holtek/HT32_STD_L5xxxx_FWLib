@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_div.c
- * @version $Rev:: 754          $
- * @date    $Date:: 2025-07-25 #$
+ * @version $Rev:: 1447         $
+ * @date    $Date:: 2026-10-19 #$
  * @brief   This file provides all the DIV firmware functions.
  *************************************************************************************************************
  * @attention
@@ -107,6 +107,16 @@ u32 DIV_uDiv32(u32 dividend, u32 divisor)
 
   if (dividend == divisor)
   {
+    #if (DIV_ENABLE_DIVIDE_BY_ZERO_CHECK == 1)
+    {
+      if (divisor == 0)
+      {
+        while (1)
+        {
+        }
+      }
+    }
+    #endif
     return 1;
   }
 

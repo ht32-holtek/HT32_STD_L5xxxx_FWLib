@@ -6,8 +6,8 @@
 /*                                                                                                         */
 /*-----------------------------------------------------------------------------------------------------------
 ;  File Name        : startup_ht32l5xxxx_gcc_02.s
-;  Version          : $Rev:: 1348         $
-;  Date             : $Date:: 2026-09-10 #$
+;  Version          : $Rev:: 1468         $
+;  Date             : $Date:: 2026-12-01 #$
 ;  Description      : Startup code.
 ;-----------------------------------------------------------------------------------------------------------*/
 
@@ -15,6 +15,8 @@
 ;  Supported Device
 ;  ========================================
 ;   HT32L57231, HT32L57241
+;   HT50L3310Y
+;   HT32L63146
 */
 
 ;/* <<< Use Configuration Wizard in Context Menu >>>                                                        */
@@ -22,6 +24,8 @@
 ;// <o>  HT32 Device
 ;//      <0=> By Project Asm Define
 ;//      <44=> HT32L57231/41
+;//      <44=> HT50L3310Y
+;//      <44=> HT32L63146
 */
     .equ    USE_HT32_CHIP_SET, 0
 
@@ -29,9 +33,13 @@
 /*
     .equ _HT32FWID, 0x00157231
     .equ _HT32FWID, 0x00157241
+    .equ _HT32FWID, 0x0013310F
+    .equ _HT32FWID, 0x00163146
 */
 
     .equ HT32L57231_41, 44
+    .equ HT50L3310Y, 44
+    .equ HT32L63146, 44
 
   .if USE_HT32_CHIP_SET == 0
   .else

@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_ckcu.h
- * @version $Rev:: 1008         $
- * @date    $Date:: 2025-08-28 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   The header file of the Clock Control Unit library.
  *************************************************************************************************************
  * @attention
@@ -857,6 +857,7 @@ FlagStatus CKCU_GetIntStatus(u32 CKCU_INT);
 void CKCU_ClearIntFlag(u32 CKCU_INT);
 
 void CKCU_ATCInit(CKCU_ATCInitTypeDef* ATC_InitStruct);
+
 void CKCU_HSIAutoTrimClkConfig(CKCU_ATC_TypeDef CLKSRC);
 void CKCU_HSIAutoTrimCmd(ControlStatus Cmd);
 bool CKCU_HSIAutoTrimIsReady(void);
@@ -877,6 +878,9 @@ void CKCU_SetHSEGainMode(u32 GanMode);
 void CKCU_LSIStopCmd(ControlStatus Cmd);
 void CKCU_LSEStopCmd(ControlStatus Cmd);
 #endif
+
+u16 CKCU_GetHSIAutoTrimValue(void);
+void CKCU_HSIAutoTrimValueConfig(u16 TrimValue);
 
 /**
   * @}

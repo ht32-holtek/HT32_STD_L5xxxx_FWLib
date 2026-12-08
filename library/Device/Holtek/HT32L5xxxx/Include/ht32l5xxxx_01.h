@@ -1,8 +1,8 @@
 /***************************************************************************//**
  * @file    ht32l5xxxx_01.h
  * @brief   CMSIS Cortex-M0+ Device Peripheral Access Layer Header File
- * @version $Rev:: 1318         $
- * @date    $Date:: 2026-07-07 #$
+ * @version $Rev:: 1466         $
+ * @date    $Date:: 2026-11-27 #$
  *
  * @note
  * Copyright (C) Holtek Semiconductor Inc. All rights reserved.
@@ -329,6 +329,10 @@ typedef enum {ERROR = 0, SUCCESS = !ERROR} ErrStatus;
  * @brief Exported constants and macro
  */
 #define IS_CONTROL_STATUS(STATUS) ((STATUS == DISABLE) || (STATUS == ENABLE))
+#define IS_EVENT_STATUS(STATUS)   ((STATUS == DISABLE) || (STATUS == ENABLE))
+#define IS_FLAG_STATUS(STATUS)    ((STATUS == RESET)   || (STATUS == SET))
+#define IS_ERR_STATUS(STATUS)     ((STATUS == ERROR)   || (STATUS == SUCCESS))
+#define IS_BOOL_STATUS(STATUS)    ((STATUS == FALSE)   || (STATUS == TRUE))
 
 #define wb(addr, value)     (*((u8  volatile *) (addr)) = value)
 #define rb(addr)            (*((u8  volatile *) (addr)))

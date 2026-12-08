@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_gpio.c
- * @version $Rev:: 1369         $
- * @date    $Date:: 2026-09-23 #$
+ * @version $Rev:: 1467         $
+ * @date    $Date:: 2026-11-27 #$
  * @brief   This file provides all the GPIO and AFIO firmware functions.
  *************************************************************************************************************
  * @attention
@@ -440,6 +440,7 @@ void GPIO_WriteOutBits(HT_GPIO_TypeDef* HT_GPIOx, u16 GPIO_PIN_nBITMAP, FlagStat
 
   /* Check the parameters                                                                                   */
   Assert_Param(IS_GPIO(HT_GPIOx));
+  Assert_Param(IS_FLAG_STATUS(Status));
 
   GPIO_CK_ON();
   if (Status != RESET)

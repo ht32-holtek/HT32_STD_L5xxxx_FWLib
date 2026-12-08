@@ -1,7 +1,7 @@
 /*********************************************************************************************************//**
  * @file    ht32l5xxxx_adc.c
- * @version $Rev:: 1420         $
- * @date    $Date:: 2026-10-06 #$
+ * @version $Rev:: 1491         $
+ * @date    $Date:: 2026-12-02 #$
  * @brief   This file provides all the ADC firmware functions.
  *************************************************************************************************************
  * @attention
@@ -50,6 +50,10 @@
 
 #define HLST_SEQ_SET         (0x0000001F)
 #define HTCR_SC_SET          (0x00000001)
+
+#define AWD_UPPER_Pos        (24)
+#define AWD_LOWER_Pos        (16)
+#define AWD_UPPER_LOWER_Mask (0x0F)
 
 #define ADC_VREF_MVDDAEN     (0x00000100)
 
@@ -457,6 +461,35 @@ void ADC_AWDThresholdsConfig(HT_ADC_TypeDef* HT_ADCn, u16 UPPER, u16 LOWER)
   Assert_Param(IS_ADC_THRESHOLD(LOWER));
 
   HT_ADCn->WTR = (UPPER << 16) | LOWER;
+}
+
+/*********************************************************************************************************//**
+ * @brief Get the ADC channel number associated with the selected analog watchdog threshold violation.
+ * @param HT_ADCn: where HT_ADCn is the selected ADC from the ADC peripherals.
+ * @param Sel: Specifies the analog watchdog threshold status to read.
+ *   This parameter can be one of the following values:
+ *      @arg ADC_AWD_UPPER: Get the channel whose conversion result exceeded the upper threshold.
+ *      @arg ADC_AWD_LOWER: Get the channel whose conversion result fell below the lower threshold.
+ * @retval ADC channel number (0 to 11)
+ ************************************************************************************************************/
+u8 ADC_GetAWDThresholdsStatus(HT_ADC_TypeDef* HT_ADCn, u8 Sel)
+{
+  u32 Status;
+
+  /* Check the parameters                                                                                   */
+  Assert_Param(IS_ADC(HT_ADCn));
+  Assert_Param(IS_ADC_AWD_THRESHOLD(Sel));
+
+  Status = HT_ADCn->WCR;
+  if (Sel != ADC_AWD_UPPER)
+  {
+    Status = (Status >> AWD_LOWER_Pos) & AWD_UPPER_LOWER_Mask;
+  }
+  else
+  {
+    Status = (Status >> AWD_UPPER_Pos) & AWD_UPPER_LOWER_Mask;
+  }
+  return (u8)Status;
 }
 
 #if (LIBCFG_PDMA)
